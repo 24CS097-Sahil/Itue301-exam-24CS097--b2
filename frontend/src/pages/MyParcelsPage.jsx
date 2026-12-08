@@ -99,18 +99,15 @@ function MyParcelsPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
-        }}
-      >
-        <h2>My Parcels</h2>
+      <div className="page-header">
+        <div>
+          <h2 className="page-title">My Parcels</h2>
+          <p className="page-subtitle">
+            Track your shipments, filter by status, or cancel booked parcels.
+          </p>
+        </div>
 
-        <div className="form-group" style={{ minWidth: '200px' }}>
+        <div className="form-group" style={{ minWidth: '210px' }}>
           <label htmlFor="statusFilter">Filter by Status</label>
           <select
             id="statusFilter"

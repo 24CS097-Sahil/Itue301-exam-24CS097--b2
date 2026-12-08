@@ -114,7 +114,7 @@ The API runs on `http://localhost:5000` with base prefix `/api/v1`.
 | Build Configuration | Main JS Bundle (`index-*.js`) | Main Bundle Gzip | Separate `AgentPanel` Chunk |
 | --- | --- | --- | --- |
 | Before Lazy Loading | `239.10 kB` (`index-DXWD2Mk3.js`) | `80.18 kB` | None (bundled in main JS) |
-| After Lazy Loading | `237.55 kB` (`index-DkoxxqIb.js`) | `80.14 kB` | `2.99 kB` (`AgentPanel-o-QxX2de.js`, gzip `1.27 kB`) |
+| After Lazy Loading | `238.98 kB` (`index-B1sf9fny.js`) | `80.35 kB` | `2.99 kB` (`AgentPanel-BjrUHFc4.js`, gzip `1.27 kB`) |
 
 ---
 

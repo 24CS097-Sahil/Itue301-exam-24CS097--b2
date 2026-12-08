@@ -61,8 +61,15 @@ function LoginPage() {
   }
 
   return (
-    <div className="card" style={{ maxWidth: '460px', margin: '0 auto' }}>
-      <h2>{isRegister ? 'Create SwiftParcel Account' : 'SwiftParcel Login'}</h2>
+    <div className="card card-accent" style={{ maxWidth: '460px', margin: '0 auto' }}>
+      <h2 className="page-title" style={{ marginBottom: '0.25rem' }}>
+        {isRegister ? 'Create SwiftParcel Account' : 'SwiftParcel Login'}
+      </h2>
+      <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
+        {isRegister
+          ? 'Register as a customer to book and track parcels.'
+          : 'Sign in with your customer or delivery agent credentials.'}
+      </p>
 
       {error && (
         <div className="alert-error" style={{ marginBottom: '1rem' }}>

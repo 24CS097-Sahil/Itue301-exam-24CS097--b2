@@ -22,7 +22,10 @@ function ParcelCard({
   const badgeColor = STATUS_COLOR_MAP[status] || '#6b7280';
 
   return (
-    <div className="parcel-card">
+    <div
+      className="parcel-card"
+      style={{ borderTop: `4px solid ${badgeColor}` }}
+    >
       <div className="parcel-header">
         <span className="parcel-tracking">{trackingId}</span>
         <div className="badge-row">
@@ -38,27 +41,40 @@ function ParcelCard({
         </div>
       </div>
 
-      <div>
-        <strong>Destination:</strong> {destinationCity}
-      </div>
-      <div>
-        <strong>Weight:</strong> {weightKg} kg
-      </div>
-      <div>
-        <strong>Service:</strong> {serviceType}
-      </div>
-      <div>
-        <strong>Charge:</strong> ₹{charge}
+      <div className="parcel-details-box">
+        <div className="parcel-detail-item">
+          <span className="parcel-detail-label">Destination</span>
+          <span className="parcel-detail-value">{destinationCity}</span>
+        </div>
+        <div className="parcel-detail-item">
+          <span className="parcel-detail-label">Weight</span>
+          <span className="parcel-detail-value">{weightKg} kg</span>
+        </div>
+        <div className="parcel-detail-item">
+          <span className="parcel-detail-label">Service</span>
+          <span
+            className="parcel-detail-value"
+            style={{ textTransform: 'capitalize' }}
+          >
+            {serviceType}
+          </span>
+        </div>
+        <div className="parcel-detail-item">
+          <span className="parcel-detail-label">Charge</span>
+          <span className="parcel-detail-value">₹{charge}</span>
+        </div>
       </div>
 
       {status === 'booked' && onCancel && (
-        <button
-          type="button"
-          className="btn btn-danger"
-          onClick={() => onCancel(trackingId)}
-        >
-          Cancel
-        </button>
+        <div className="parcel-card-footer">
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => onCancel(trackingId)}
+          >
+            Cancel
+          </button>
+        </div>
       )}
     </div>
   );

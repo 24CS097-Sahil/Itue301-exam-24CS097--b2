@@ -4,7 +4,7 @@ import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 function BookParcelPage() {
-  const { token, logout } = useAuth();
+  const { token, role, logout } = useAuth();
   const navigate = useNavigate();
 
   const [hubs, setHubs] = useState([]);
@@ -82,8 +82,20 @@ function BookParcelPage() {
   }
 
   return (
-    <div className="card" style={{ maxWidth: '540px', margin: '0 auto' }}>
-      <h2>Book a Parcel</h2>
+    <div className="card card-accent" style={{ maxWidth: '560px', margin: '0 auto' }}>
+      <h2 className="page-title" style={{ marginBottom: '0.25rem' }}>
+        Book a Parcel
+      </h2>
+      <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
+        Select an operational origin hub and enter shipment details.
+      </p>
+
+      {role !== 'customer' && (
+        <div className="alert-warning" style={{ marginBottom: '1rem' }}>
+          Signed in as <strong>{role}</strong>. Booking parcels requires a{' '}
+          <strong>customer</strong> account.
+        </div>
+      )}
 
       {error && (
         <div className="alert-error" style={{ marginBottom: '1rem' }}>

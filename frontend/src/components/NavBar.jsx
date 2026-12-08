@@ -24,7 +24,7 @@ function NavBar() {
             <Link to="/book">Book Parcel</Link>
             <Link to="/my-parcels">My Parcels</Link>
             {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
-            <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+            <span className="user-chip">
               {customer?.name} ({role})
             </span>
             <button
